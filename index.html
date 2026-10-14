@@ -8,7 +8,7 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="image/favicon-180.png">
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261014" />
   <link rel="canonical" href="https://graindedouceur.fr/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://graindedouceur.fr/">
@@ -268,7 +268,7 @@
         <img src="image/maquillageevent.webp" alt="Maquillage événement">
       </div>
       <div class="evenement-content">
-        <span class="section-label" style="color:var(--accent);background:rgba(213,184,158,0.15);">Événement</span>
+        <span class="section-label" style="color:var(--accent-text);background:rgba(213,184,158,0.15);">Événement</span>
         <h2>Maquillage événement</h2>
         <p>Parce que certains moments méritent d'être immortalisés, Michelle crée un maquillage sur-mesure qui dure, qui sublime et qui vous ressemble — de la première à la dernière photo. Mariage, soirée, shooting ou rendez-vous galant : une prestation pensée dans les moindres détails pour que vous soyez parfaite.</p>
         <ul class="evenement-tarifs">
@@ -391,16 +391,11 @@
         </div>
       </div>
       <div class="contact-map">
-        <iframe
-          src="https://maps.google.com/maps?q=201+Av.+du+Huit+Mai+1945,+83640+Saint-Zacharie,+France&output=embed&z=17&hl=fr"
-          width="100%"
-          height="360"
-          style="border:0; display:block;"
-          allowfullscreen=""
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          title="Institut Grain de Douceur – Saint-Zacharie">
-        </iframe>
+        <div class="map-consent" data-map-embed data-src="https://maps.google.com/maps?q=201+Av.+du+Huit+Mai+1945,+83640+Saint-Zacharie,+France&amp;output=embed&amp;z=17&amp;hl=fr" data-title="Institut Grain de Douceur – Saint-Zacharie">
+          <p>La carte interactive est fournie par Google Maps, qui dépose des cookies. Elle n'est chargée qu'à votre demande.</p>
+          <button type="button" class="button" data-map-load>Afficher la carte (Google Maps dépose des cookies)</button>
+          <p><a href="https://maps.app.goo.gl/8bTKoYMkktAown4m8" target="_blank" rel="noopener noreferrer">Ouvrir l'adresse dans Google Maps</a></p>
+        </div>
         <div class="contact-map-cta">
           <a href="https://maps.app.goo.gl/8bTKoYMkktAown4m8" target="_blank" rel="noopener noreferrer" class="button contact-map-btn">Itinéraire</a>
         </div>
@@ -443,6 +438,8 @@
         <nav class="footer-links">
           <a href="index.html#contact">Contactez-nous</a>
           <a href="index.html#contact">Nous trouver</a>
+          <a href="mentions-legales.html">Mentions légales</a>
+          <a href="confidentialite.html">Confidentialité</a>
           <a href="cgu.html">CGU</a>
           <a href="a-propos.html">À propos</a>
         </nav>
@@ -591,6 +588,6 @@
   }, BRAND_MS);
 }());
 </script>
-<script src="nav.js"></script>
+<script src="nav.js?v=20261014"></script>
 </body>
 </html>

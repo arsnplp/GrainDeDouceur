@@ -2,9 +2,10 @@
   --bg: #f4efe8;
   --surface: #fff7f0;
   --text: #3d2e2d;
-  --muted: #8a7c72;
+  --muted: #6f645c; /* #8a7c72 assombri (contraste WCAG AA) */
   --border: rgba(61, 46, 45, 0.12);
   --accent: #d5b89e;
+  --accent-text: #80603f; /* teinte de --accent assombrie pour le texte sur fond clair (WCAG AA) */
 }
 
 * {
@@ -79,7 +80,7 @@ body {
 }
 
 .topnav-links a:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .topnav-cta {
@@ -140,7 +141,7 @@ body {
 
 .topnav-dropdown-menu a:hover {
   background: rgba(213, 184, 158, 0.15);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .topnav-dropdown:hover .topnav-dropdown-menu,
@@ -277,7 +278,7 @@ body {
 }
 
 .page-nav a:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .site-header {
@@ -456,7 +457,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 4px;
 }
 
@@ -475,7 +476,7 @@ body {
 }
 
 .apropos-info-tel {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
   font-size: 1.05rem;
   text-decoration: none;
@@ -516,7 +517,7 @@ body {
   content: '–';
   position: absolute;
   left: 0;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 @media (max-width: 768px) {
@@ -1679,7 +1680,7 @@ body {
 
 .detail-group > strong:hover,
 .detail-group > h2:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .detail-group > strong::after,
@@ -1699,7 +1700,7 @@ body {
 
 .detail-group.open > strong,
 .detail-group.open > h2 {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .detail-group.open > strong::after,
@@ -1796,7 +1797,7 @@ body {
 
 .detail-note {
   font-size: 0.82rem;
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(213, 184, 158, 0.1);
   border-left: 2px solid var(--accent);
   padding: 8px 14px;
@@ -1818,7 +1819,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
   padding: 8px 12px 10px;
   border-bottom: 1px solid var(--border);
 }
@@ -1953,7 +1954,7 @@ body {
 
 .evenement-tarifs li span {
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   flex-shrink: 0;
 }
 
@@ -2017,7 +2018,7 @@ body {
 }
 
 .reviews-global-score {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.6);
   font-size: 0.88rem;
 }
 
@@ -2086,7 +2087,7 @@ body {
 }
 
 .review-score {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.6);
   font-size: 0.8rem;
 }
 
@@ -2138,7 +2139,7 @@ body {
 
 .contact-label {
   background: rgba(213, 184, 158, 0.15);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .contact-copy h2 {
@@ -2169,7 +2170,7 @@ body {
 }
 
 .contact-info-item strong {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -2185,7 +2186,7 @@ body {
 }
 
 .contact-info-item a:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .contact-map {
@@ -2319,7 +2320,7 @@ body {
   align-items: center;
   gap: 16px;
   font-size: 0.8rem;
-  color: rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.6);
 }
 
 .footer-bottom a {
@@ -2438,3 +2439,17 @@ body {
   .brands-bg[data-bg="1"] { background-image: url('image/produitfond/pronailsTel.webp') !important; }
   .brands-bg[data-bg="2"] { background-image: url('image/produitfond/paris1944Tel.webp') !important; }
 }
+
+/* ── Pages légales ─────────────────────────────────────── */
+.legal-page h1 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); color: var(--text); margin: 0 0 8px; }
+.legal-page .legal-maj { font-size: 0.85rem; color: var(--muted); margin: 0 0 32px; }
+.legal-page h2 { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); margin: 36px 0 12px; padding-top: 20px; border-top: 1px solid var(--border); }
+.legal-page p, .legal-page li, .legal-page address { color: var(--text); font-size: 0.95rem; line-height: 1.75; }
+.legal-page ul { margin: 0 0 16px; padding-left: 1.2rem; }
+.legal-page li { margin-bottom: 8px; }
+.legal-page a { color: var(--accent-text); text-decoration: underline; }
+
+/* ── Carte chargée au clic ── */
+.map-consent { min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px 24px; text-align: center; background: var(--surface); color: var(--text); }
+.map-consent p { margin: 0; max-width: 420px; font-size: 0.92rem; line-height: 1.6; }
+.map-consent a { color: var(--accent-text); text-decoration: underline; }

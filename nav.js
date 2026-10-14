@@ -31,3 +31,24 @@
     }
   });
 }());
+
+/* Carte Google Maps chargée uniquement au clic (aucun cookie tiers avant action) */
+(function () {
+  var boxes = document.querySelectorAll('[data-map-embed]');
+  Array.prototype.forEach.call(boxes, function (box) {
+    var btn = box.querySelector('[data-map-load]');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = box.getAttribute('data-src');
+      f.title = box.getAttribute('data-title') || 'Carte';
+      f.width = '100%';
+      f.height = '360';
+      f.style.border = '0';
+      f.style.display = 'block';
+      f.setAttribute('allowfullscreen', '');
+      f.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+      box.parentNode.replaceChild(f, box);
+    });
+  });
+}());

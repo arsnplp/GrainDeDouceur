@@ -62,7 +62,19 @@
   </url>
   <url>
     <loc>https://graindedouceur.fr/cgu.html</loc>
-    <lastmod>2026-07-03</lastmod>
+    <lastmod>2026-10-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://graindedouceur.fr/mentions-legales.html</loc>
+    <lastmod>2026-10-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://graindedouceur.fr/confidentialite.html</loc>
+    <lastmod>2026-10-14</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
