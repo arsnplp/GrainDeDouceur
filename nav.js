@@ -52,3 +52,46 @@
     });
   });
 }());
+
+/* ── Annonce congés — s'affiche jusqu'au 28 janvier 2027 inclus, puis disparaît seule ── */
+(function () {
+  var START = new Date(2027, 0, 5);      // 5 janvier 2027 (début de la fermeture)
+  var END = new Date(2027, 0, 29);       // fin d'affichage : 29 janvier 2027 à 00h00
+  var now = new Date();
+  if (now >= END) return;
+
+  var during = now >= START;
+  var banner = during
+    ? 'L’institut est fermé pour congés jusqu’au 28 janvier inclus. Retour le 29 janvier — à très vite !'
+    : 'Congés : l’institut sera fermé du 5 au 28 janvier inclus. Pensez à réserver vos soins avant !';
+  var note = 'Fermé pour congés du 5 au 28 janvier inclus';
+
+  if (sessionStorage.getItem('gdd-conges-ferme') !== '1') {
+    var bar = document.createElement('div');
+    bar.className = 'conges-banner';
+    bar.setAttribute('role', 'status');
+    bar.innerHTML = '<p><span class="conges-dot" aria-hidden="true"></span>' + banner + '</p>' +
+      '<button type="button" class="conges-close" aria-label="Masquer l’annonce">&times;</button>';
+    var nav = document.querySelector('.topnav');
+    if (nav) nav.parentNode.insertBefore(bar, nav);
+    bar.querySelector('.conges-close').addEventListener('click', function () {
+      bar.remove();
+      sessionStorage.setItem('gdd-conges-ferme', '1');
+    });
+  }
+
+  function addNote(target, tag) {
+    if (!target) return;
+    var el = document.createElement(tag);
+    el.className = 'conges-note';
+    el.textContent = note;
+    target.appendChild(el);
+  }
+  document.querySelectorAll('.contact-info-item').forEach(function (item) {
+    var s = item.querySelector('strong');
+    if (s && s.textContent.trim() === 'Horaires') addNote(item, 'span');
+  });
+  document.querySelectorAll('.footer-col h4').forEach(function (h) {
+    if (h.textContent.trim() === 'Horaires') addNote(h.parentNode, 'p');
+  });
+}());

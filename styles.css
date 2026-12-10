@@ -2453,3 +2453,59 @@ body {
 .map-consent { min-height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px 24px; text-align: center; background: var(--surface); color: var(--text); }
 .map-consent p { margin: 0; max-width: 420px; font-size: 0.92rem; line-height: 1.6; }
 .map-consent a { color: var(--accent-text); text-decoration: underline; }
+
+/* ── Annonce congés (gérée par nav.js, auto-expirante) ── */
+.conges-banner {
+  position: relative;
+  background: var(--text);
+  color: #f4efe8;
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
+  text-align: center;
+  padding: 9px 44px;
+}
+.conges-banner p {
+  margin: 0;
+  line-height: 1.45;
+}
+.conges-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: 10px;
+  vertical-align: middle;
+  transform: translateY(-1px);
+}
+.conges-close {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  color: inherit;
+  opacity: 0.6;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.conges-close:hover { opacity: 1; }
+.contact-info-item .conges-note,
+.footer-col .conges-note {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(213, 184, 158, 0.22);
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .conges-banner { font-size: 0.78rem; padding: 8px 40px 8px 16px; text-align: left; }
+  .conges-dot { display: none; }
+}
