@@ -53,12 +53,13 @@
   });
 }());
 
-/* ── Annonce congés — s'affiche jusqu'au 28 janvier 2027 inclus, puis disparaît seule ── */
+/* ── Annonce congés — visible du 31 décembre 2026 au 28 janvier 2027 inclus, apparaît et disparaît seule ── */
 (function () {
+  var SHOW = new Date(2026, 11, 31);     // début d'affichage : 31 décembre 2026 à 00h00
   var START = new Date(2027, 0, 5);      // 5 janvier 2027 (début de la fermeture)
   var END = new Date(2027, 0, 29);       // fin d'affichage : 29 janvier 2027 à 00h00
   var now = new Date();
-  if (now >= END) return;
+  if (now < SHOW || now >= END) return;
 
   var during = now >= START;
   var banner = during
